@@ -18,5 +18,14 @@ resource "aws_finspace_kx_volume" "finspace_kx_volumes" {
       type = nas1_configuration.value.type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

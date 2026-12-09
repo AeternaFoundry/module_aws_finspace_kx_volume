@@ -15,6 +15,10 @@ Optional:
     - nas1_configuration (block):
         - size (required)
         - type (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -31,6 +35,11 @@ EOT
       size = number
       type = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
